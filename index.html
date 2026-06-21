@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sona College of Technology - CSE-B Memories</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&family=Caveat:wght@700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Moving Surprise Button -->
+    <button id="secretBtn">🎁 Catch Me!</button>
+
+    <!-- Hidden Image -->
+    <div id="imageContainer">
+        <img src="anna.webp" alt="Surprise">
+    </div>
+
+    <style>
+        #secretBtn {
+            position: fixed;
+            top: 100px;
+            left: 100px;
+            padding: 12px 20px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 9999;
+            border: none;
+            border-radius: 10px;
+        }
+
+        #imageContainer {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10000;
+        }
+
+        #imageContainer img {
+            max-width: 400px;
+            width: 80vw;
+            border-radius: 15px;
+        }
+    </style>
+
+    <script>
+        const btn = document.getElementById("secretBtn");
+        const imageContainer = document.getElementById("imageContainer");
+
+        let x = 100;
+        let y = 100;
+        let dx = 2;
+        let dy = 2;
+
+        // Move button around screen
+        function moveButton() {
+            x += dx;
+            y += dy;
+
+            if (x + btn.offsetWidth >= window.innerWidth || x <= 0) {
+                dx = -dx;
+            }
+
+            if (y + btn.offsetHeight >= window.innerHeight || y <= 0) {
+                dy = -dy;
+            }
+
+            btn.style.left = x + "px";
+            btn.style.top = y + "px";
+
+            requestAnimationFrame(moveButton);
+        }
+
+        moveButton();
+
+        // Show image for 5 seconds when button is clicked
+        btn.addEventListener("click", () => {
+            imageContainer.style.display = "block";
+
+            setTimeout(() => {
+                imageContainer.style.display = "none";
+            }, 5000);
+        });
+    </script>
+    <audio id="bgMusic">
+        <source src="billaram.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        window.onload = function () {
+            document.getElementById("welcomeAudio").play();
+        };
+    </script>
+    <!-- Spinning fixed circular placement badge -->
+    <div class="placement-badge">
+        <svg class="badge-svg" viewBox="0 0 100 100">
+            <defs>
+                <path id="badgePath" d="M 50,50 m -35,0 a 35,35 0 1,1 70,0 a 35,35 0 1,1 -70,0" fill="none" />
+            </defs>
+            <text>
+                <textPath href="#badgePath" startOffset="0%" fill="var(--ink)" font-family="var(--font-display)"
+                    font-size="6" font-weight="800" letter-spacing="1">
+                    ★ 100% PLACEMENT BATCH ★ CSE-B LEGENDS ★
+                </textPath>
+            </text>
+        </svg>
+        <div class="badge-text">CSE - B<br>100%💩</div>
+    </div>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-tape tape-left">MEMORIES</div>
+        <div class="hero-tape tape-right">2022 - 2026</div>
+        <div class="container">
+            <div class="hero-eyebrow">CSE - B MEMORIES</div>
+            <h1 class="hero-title">SONA COLLEGE <span>OF TECHNOLOGY</span></h1>
+            <div class="hero-sub">
+                <span class="chip">CLASS OF CSE</span>
+                <span class="chip chip-outline">100% PLACEMENT BATCH</span>
+            </div>
+            <p class="hero-tagline">"We entered as strangers, leaving as family🐍."</p>
+            <div class="scroll-cue">Keezhe poda...<span>👇</span></div>
+        </div>
+    </header>
+
+    <!-- Roaming Names Arena -->
+    <section class="roam-section">
+        <div class="section-heading">
+            <h2>LAST BENCHERS HUB 😎🔥</h2>
+            <p>||— Click a name to pause/resume it!</p>
+        </div>
+        <div id="roamArea" class="roam-area">
+            <!-- Names populated dynamically by script.js -->
+        </div>
+    </section>
+
+    <!-- Class Catalog Section -->
+    <section class="catalog-section">
+        <div class="section-heading">
+            <h2>The Hall of Fame</h2>
+            <p>Class Catalog — CSE-B Exclusive (24 Cards)</p>
+        </div>
+        <div id="catalogGrid" class="catalog-grid">
+            <!-- Cards populated dynamically by script.js -->
+        </div>
+    </section>
+
+    <!-- Memory Archive Section -->
+    <section class="archive-section">
+        <div class="section-heading">
+            <h2>Memory Archive Box</h2>
+            <p>Media Folders — Click to open folders (linked)</p>
+        </div>
+
+        <div class="archive-grid">
+            <a href="https://drive.google.com/drive/folders/1gwLYPQ-TDXqnzqEUUBc6A7knHqnToSCB?usp=drive_link"
+                class="archive-card" data-fill="IMAGES">
+                <div class="archive-icon">📸</div>
+                <h3>IMAGES</h3>
+                <p>Class photos,snaps, and candid captures.</p>
+                <span class="archive-arrow">Explore Gallery →</span>
+            </a>
+            <a href="https://drive.google.com/drive/folders/1wNs0J4lxhi-gpmlcmbJIGBQDWjCljmzF?usp=drive_link"
+                class="archive-card" data-fill="VIDEOS">
+                <div class="archive-icon">🎬</div>
+                <h3>VIDEOS</h3>
+                <p>Reels, videos x,clips,Unwanted things.</p>
+                <span class="archive-arrow">Watch Videos →</span>
+            </a>
+            <a href="https://drive.google.com/drive/folders/1QEFbVeB1iY7jYp6tzF44zn80WauU_LvG?usp=drive_link"
+                class="archive-card" data-fill="EDITS">
+                <div class="archive-icon">🎨</div>
+                <h3>EDITS</h3>
+                <p>Customs,Edits,fun.</p>
+                <span class="archive-arrow">View Edits →</span>
+            </a>
+            <a href="https://drive.google.com/drive/folders/1DvCZwcICraKMBKvw51QNnVkx7gc-F441?usp=drive_link"
+                class="archive-card archive-card-wa" data-fill="WHATSAPP FORWARDS">
+                <div class="archive-icon">💬</div>
+                <h3>WHATSAPP FORWARDS</h3>
+                <p>Stickers, memes, and Unwanted shared on chat.</p>
+                <span class="archive-arrow">View →</span>
+            </a>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <p>© 2026 LAST BENCHERS | CSE-B Class Memories ✨</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        const music = document.getElementById("bgMusic");
+
+        document.addEventListener("click", () => {
+            music.play();
+        }, { once: true });
+    </script>
+
+</body>
+
+</html>
