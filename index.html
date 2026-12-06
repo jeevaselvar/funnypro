@@ -5,116 +5,27 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sona College of Technology - CSE-B Memories</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&family=Caveat:wght@700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Courier+Prime:wght@400;700&family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap"
         rel="stylesheet">
 </head>
 
 <body>
     <!-- Moving Surprise Button -->
-    <button id="secretBtn">🎁 Catch Me!</button>
+    <button id="secretBtn" type="button">🎁 Catch Me!</button>
 
-    <!-- Hidden Image -->
+    <!-- Hidden Polaroid Popup Image -->
     <div id="imageContainer">
         <img src="anna.webp" alt="Surprise">
+        <div class="popup-caption">Caught Anna! 📸</div>
     </div>
 
-    <style>
-        #secretBtn {
-            position: fixed;
-            top: 100px;
-            left: 100px;
-            padding: 12px 20px;
-            font-size: 18px;
-            font-weight: bold;
-            cursor: pointer;
-            z-index: 9999;
-            border: none;
-            border-radius: 10px;
-        }
-
-        #imageContainer {
-            display: none;
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            z-index: 10000;
-        }
-
-        #imageContainer img {
-            max-width: 400px;
-            width: 80vw;
-            border-radius: 15px;
-        }
-    </style>
-
-    <script>
-        const btn = document.getElementById("secretBtn");
-        const imageContainer = document.getElementById("imageContainer");
-
-        let x = 100;
-        let y = 100;
-        let dx = 2;
-        let dy = 2;
-
-        // Move button around screen
-        function moveButton() {
-            x += dx;
-            y += dy;
-
-            if (x + btn.offsetWidth >= window.innerWidth || x <= 0) {
-                dx = -dx;
-            }
-
-            if (y + btn.offsetHeight >= window.innerHeight || y <= 0) {
-                dy = -dy;
-            }
-
-            btn.style.left = x + "px";
-            btn.style.top = y + "px";
-
-            requestAnimationFrame(moveButton);
-        }
-
-        moveButton();
-
-        // Show image for 5 seconds when button is clicked
-        btn.addEventListener("click", () => {
-            imageContainer.style.display = "block";
-
-            setTimeout(() => {
-                imageContainer.style.display = "none";
-            }, 5000);
-        });
-    </script>
-    <audio id="bgMusic">
-        <source src="billaram.mp3" type="audio/mpeg">
-    </audio>
-
-    <script>
-        window.onload = function () {
-            document.getElementById("welcomeAudio").play();
-        };
-    </script>
-    <!-- Spinning fixed circular placement badge -->
-    <div class="placement-badge">
-        <svg class="badge-svg" viewBox="0 0 100 100">
-            <defs>
-                <path id="badgePath" d="M 50,50 m -35,0 a 35,35 0 1,1 70,0 a 35,35 0 1,1 -70,0" fill="none" />
-            </defs>
-            <text>
-                <textPath href="#badgePath" startOffset="0%" fill="var(--ink)" font-family="var(--font-display)"
-                    font-size="6" font-weight="800" letter-spacing="1">
-                    ★ 100% PLACEMENT BATCH ★ CSE-B LEGENDS ★
-                </textPath>
-            </text>
-        </svg>
-        <div class="badge-text">CSE - B<br>100%💩</div>
-    </div>
+    <!-- Single Audio Player (plays completely before replaying on next click) -->
+    <audio id="bgMusic" src="billaram.mp3" preload="auto"></audio>
 
     <!-- Hero Section -->
     <header class="hero">
@@ -132,6 +43,11 @@
         </div>
     </header>
 
+    <!-- Hanging Photo Garland (Top) -->
+    <section class="photo-garland" aria-label="Hanging memories">
+        <div id="topGarland" class="garland-track"></div>
+    </section>
+
     <!-- Roaming Names Arena -->
     <section class="roam-section">
         <div class="section-heading">
@@ -141,17 +57,23 @@
         <div id="roamArea" class="roam-area">
             <!-- Names populated dynamically by script.js -->
         </div>
+        <div id="roamCollage" class="bg-collage" aria-hidden="true"></div>
     </section>
 
     <!-- Class Catalog Section -->
     <section class="catalog-section">
         <div class="section-heading">
             <h2>The Hall of Fame</h2>
-            <p>Class Catalog — CSE-B Exclusive (24 Cards)</p>
+            <p>Class of 2022–2026</p>
         </div>
         <div id="catalogGrid" class="catalog-grid">
             <!-- Cards populated dynamically by script.js -->
         </div>
+    </section>
+
+    <!-- Hanging Photo Garland (Mid) -->
+    <section class="photo-garland" aria-label="More hanging memories">
+        <div id="midGarland" class="garland-track"></div>
     </section>
 
     <!-- Memory Archive Section -->
@@ -166,32 +88,32 @@
                 class="archive-card" data-fill="IMAGES">
                 <div class="archive-icon">📸</div>
                 <h3>IMAGES</h3>
-                <p>Class photos,snaps, and candid captures.</p>
+                <p>Class photos, snaps, and candid captures.</p>
                 <span class="archive-arrow">Explore Gallery →</span>
             </a>
             <a href="https://drive.google.com/drive/folders/1wNs0J4lxhi-gpmlcmbJIGBQDWjCljmzF?usp=drive_link"
                 class="archive-card" data-fill="VIDEOS">
                 <div class="archive-icon">🎬</div>
                 <h3>VIDEOS</h3>
-                <p>Reels, videos x,clips,Unwanted things.</p>
+                <p>Reels, videos, clips, unwanted things.</p>
                 <span class="archive-arrow">Watch Videos →</span>
             </a>
             <a href="https://drive.google.com/drive/folders/1QEFbVeB1iY7jYp6tzF44zn80WauU_LvG?usp=drive_link"
                 class="archive-card" data-fill="EDITS">
                 <div class="archive-icon">🎨</div>
                 <h3>EDITS</h3>
-                <p>Customs,Edits,fun.</p>
+                <p>Customs, edits, fun.</p>
                 <span class="archive-arrow">View Edits →</span>
             </a>
             <a href="https://drive.google.com/drive/folders/1DvCZwcICraKMBKvw51QNnVkx7gc-F441?usp=drive_link"
                 class="archive-card archive-card-wa" data-fill="WHATSAPP FORWARDS">
                 <div class="archive-icon">💬</div>
                 <h3>WHATSAPP FORWARDS</h3>
-                <p>Stickers, memes, and Unwanted shared on chat.</p>
+                <p>Stickers, memes, and unwanted shared on chat.</p>
                 <span class="archive-arrow">View →</span>
             </a>
-
         </div>
+        <div id="archiveCollage" class="bg-collage" aria-hidden="true"></div>
     </section>
 
     <!-- Footer -->
@@ -200,14 +122,6 @@
     </footer>
 
     <script src="script.js"></script>
-    <script>
-        const music = document.getElementById("bgMusic");
-
-        document.addEventListener("click", () => {
-            music.play();
-        }, { once: true });
-    </script>
-
 </body>
 
 </html>
